@@ -37,8 +37,8 @@ li{margin-bottom:10px;max-width:38em}ol{padding-left:24px;margin:0}
 <div class="in">
 <h1>Voltless</h1>
 <p class="lead">He has no charge. Everything that wants to kill him does.</p>
-<a class="btn" id="get">Download coming soon</a>
-<p id="note">For Android 7 or newer.</p>
+<a class="btn" id="get" href="https://github.com/k3nniomotade-byte/voltless-downloads/releases/download/voltless-godot-1/Voltless-Godot-1.apk">Download for Android</a>
+<p id="note">59 MB, for Android 7 or newer.</p>
 </div>
 </header>
 <main><div class="in">
@@ -50,7 +50,7 @@ li{margin-bottom:10px;max-width:38em}ol{padding-left:24px;margin:0}
 </ol>
 </div></main>
 <script>
-// The button turns on by itself once a release holds an .apk file.
+// Points the button at the newest release's .apk; the link above is the fallback.
 fetch("https://api.github.com/repos/k3nniomotade-byte/voltless-downloads/releases/latest")
   .then(r => r.ok ? r.json() : null)
   .then(rel => {
