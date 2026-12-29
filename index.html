@@ -37,8 +37,8 @@ li{margin-bottom:10px;max-width:38em}ol{padding-left:24px;margin:0}
 <div class="in">
 <h1>Voltless</h1>
 <p class="lead">He has no charge. Everything that wants to kill him does.</p>
-<a class="btn" id="get" href="https://github.com/k3nniomotade-byte/voltless-downloads/releases/download/voltless-godot-2/Voltless-Godot-2.apk">Download for Android</a>
-<p id="note">59 MB, for Android 7 or newer.</p>
+<a class="btn" id="get" href="https://github.com/k3nniomotade-byte/voltless-downloads/releases/download/voltless-godot-2/Voltless-Godot-2-small.apk">Download for Android</a>
+<p id="note">32 MB, for Android 7 or newer.</p>
 </div>
 </header>
 <main><div class="in">
@@ -47,6 +47,7 @@ li{margin-bottom:10px;max-width:38em}ol{padding-left:24px;margin:0}
 <li>Tap the download button on your Android phone.</li>
 <li>Open the finished download. If Android asks, allow your browser to install apps.</li>
 <li>Tap Install, then open Voltless.</li>
+<li>If your phone says the app was not installed, it may be an older model: get the <a href="https://github.com/k3nniomotade-byte/voltless-downloads/releases/latest" style="color:inherit">full file from the releases page</a> instead.</li>
 </ol>
 </div></main>
 <script>
@@ -54,7 +55,8 @@ li{margin-bottom:10px;max-width:38em}ol{padding-left:24px;margin:0}
 fetch("https://api.github.com/repos/k3nniomotade-byte/voltless-downloads/releases/latest")
   .then(r => r.ok ? r.json() : null)
   .then(rel => {
-    const a = rel && rel.assets.find(x => x.name.toLowerCase().endsWith(".apk") && x.state === "uploaded");
+    const all = rel ? rel.assets.filter(x => x.name.toLowerCase().endsWith(".apk") && x.state === "uploaded") : [];
+    const a = all.sort((x, y) => x.size - y.size)[0]; // the smallest file fits most phones
     if (!a) return;
     const b = document.getElementById("get");
     b.href = a.browser_download_url;
