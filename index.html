@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voltless for Android</title>
+<meta name="description" content="Download Voltless, a futuristic pixel action game for Android.">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#0b1420;--foam:#f3eefb;--yel:#ffe45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--foam);font:18px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif}
+header{position:relative;min-height:88vh;min-height:88svh;padding:9vh 6vw 34vh;overflow:hidden;background:linear-gradient(#231a5e,#7a3a94 55%,#e8568f)}
+.moon{position:absolute;right:6vw;bottom:22vh;width:min(46vw,300px);aspect-ratio:1;border-radius:50%;background:#ffd08a}
+.city{position:absolute;left:0;bottom:-1px;width:100%;height:30vh}
+.in{position:relative;z-index:1;max-width:1000px;margin:auto}
+h1,h2{font-family:"Jersey 10","Courier New",monospace;font-weight:400;margin:0}
+h1{font-size:clamp(88px,20vw,190px);line-height:.8}
+h2{font-size:40px;line-height:1;margin-bottom:14px}
+.lead{font-size:clamp(20px,3vw,26px);line-height:1.35;max-width:24em;margin:22px 0 28px}
+.btn{display:inline-block;background:var(--yel);color:var(--ink);font-weight:700;font-size:20px;padding:16px 26px;text-decoration:none}
+.btn:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.btn:not([href]){background:var(--ink);color:var(--foam)}
+#note{margin:12px 0 0}
+main{padding:56px 6vw 72px}
+li{margin-bottom:10px;max-width:38em}ol{padding-left:24px;margin:0}
+</style>
+</head>
+<body>
+<header>
+<div class="moon"></div>
+<svg class="city" viewBox="0 0 100 30" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
+<path fill="#4a2670" d="M0 30V14h7V8h6v9h5V5h8v10h6V11h7v7h6V7h5V3h4v12h8V9h7v8h6V6h7v9h6v-5h6v7h6v13z"/>
+<path fill="#0b1420" d="M0 30V20h10v-4h6v6h9v-7h8v5h100v2H33v-1h27v-4h9v5h9v-7h7v6h15v10z"/>
+<path fill="#ffe45c" d="M12 18h1v1h-1zM27 17h1v1h-1zM30 19h1v1h-1zM62 19h1v1h-1zM65 21h1v1h-1zM80 17h1v1h-1zM82 20h1v1h-1z"/>
+</svg>
+<div class="in">
+<h1>Voltless</h1>
+<p class="lead">He has no charge. Everything that wants to kill him does.</p>
+<a class="btn" id="get">Download coming soon</a>
+<p id="note">For Android 7 or newer.</p>
+</div>
+</header>
+<main><div class="in">
+<h2>How to install</h2>
+<ol>
+<li>Tap the download button on your Android phone.</li>
+<li>Open the finished download. If Android asks, allow your browser to install apps.</li>
+<li>Tap Install, then open Voltless.</li>
+</ol>
+</div></main>
+<script>
+// The button turns on by itself once a release holds an .apk file.
+fetch("https://api.github.com/repos/k3nniomotade-byte/voltless-downloads/releases/latest")
+  .then(r => r.ok ? r.json() : null)
+  .then(rel => {
+    const a = rel && rel.assets.find(x => x.name.toLowerCase().endsWith(".apk") && x.state === "uploaded");
+    if (!a) return;
+    const b = document.getElementById("get");
+    b.href = a.browser_download_url;
+    b.textContent = "Download for Android";
+    document.getElementById("note").textContent = Math.round(a.size / 1e6) + " MB, for Android 7 or newer.";
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
